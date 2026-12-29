@@ -1,41 +1,29 @@
-import Header from './components/Header'
-import Hero from './components/Hero'
-import About from './components/About'
-import Skills from './components/Skills'
-import Certifications from './components/Certifications'
-import Projects from './components/Projects'
-import Experience from './components/Experience'
-import Contact from './components/Contact'
-import Footer from './components/Footer'
+import { About } from './sections/About'
+import { Checks } from './sections/Checks'
+import { Contact } from './sections/Contact'
+import { Experience } from './sections/Experience'
+import { Hero } from './sections/Hero'
+import { SiteHeader } from './sections/SiteHeader'
+import { Work } from './sections/Work'
 
-function App() {
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId)
-
-    element?.scrollIntoView({ 
-      behavior: 'smooth',
-    })
-  }
-
+export default function App() {
   return (
-    <div className="w-full bg-linear-to-b from-secondary-blue to-dark-blue">
-      {/* Premium animated background */}
-      <div className="fixed inset-0 -z-10 overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-600/8 blur-3xl rounded-full animate-float" />
-        <div className="absolute bottom-1/4 left-0 w-80 h-80 bg-yellow-400/4 blur-3xl rounded-full animate-float-delayed-2" />
-      </div>
-
-      <Header onNavClick={scrollToSection} />
-      <Hero onScrollToContact={() => scrollToSection('contact')} onScrollToAbout={() => scrollToSection('about')} />
-      <About />
-      <Skills />
-      <Certifications />
-      <Projects />
-      <Experience />
+    <>
+      <a
+        href="#main"
+        className="button button-solid absolute top-2 left-2 z-10 -translate-y-24 focus:translate-y-0"
+      >
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main">
+        <Hero />
+        <Work />
+        <Checks />
+        <Experience />
+        <About />
+      </main>
       <Contact />
-      <Footer />
-    </div>
+    </>
   )
 }
-
-export default App

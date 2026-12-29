@@ -1,74 +1,220 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap');
-
-@import "tailwindcss";
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
 
 @theme {
-  --color-primary-blue: #2563EB;
-  --color-secondary-blue: #0F172A;
-  --color-surface-blue: #1E293B;
-  --color-accent-gold: #FBBF24;
+  --font-sans: 'Archivo Variable', 'Helvetica Neue', Arial, sans-serif;
 
-  --color-text-primary: #F8FAFC;
-  --color-text-muted: #94A3B8;
+  /* Concrete, and the aubergine of the suit in Isaac's portrait. */
+  --color-concrete: #d9dcdb;
+  --color-pale: #f4f5f4;
+  --color-ink: #23142b;
+  --color-ink-soft: #594a61;
+  --color-plum: #5a1f6b;
+  --color-lilac: #cdb6d6;
+  --color-lilac-dim: #846e8e;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  --text-display: clamp(2.25rem, 1.25rem + 3.6vw, 4.375rem);
+  --text-display--line-height: 1.02;
+  --text-title: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
+  --text-title--line-height: 1.08;
+  --text-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.375rem);
+  --text-lead--line-height: 1.5;
 }
 
-:root {
-  --primary-blue: #2563EB;
-  --secondary-blue: #0F172A;
-  --surface-blue: #1E293B;
-  --accent-gold: #FBBF24;
-
-  --text-primary: #F8FAFC;
-  --text-muted: #94A3B8;
-
-  font-family: 'Syne', sans-serif;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background: linear-gradient(135deg, var(--secondary-blue) 0%, #0C1117 100%);
-  color: var(--text-primary);
-  overflow-x: hidden;
-  scroll-behavior: smooth;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-/* Smooth scrolling for all browsers */
-@supports (scroll-behavior: smooth) {
+@layer base {
   html {
+    background: var(--color-concrete);
+    color: var(--color-ink);
     scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-plum);
+    color: var(--color-pale);
+  }
+
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-/* Utility Classes */
-.card-glass {
-  @apply bg-gradient-to-br from-blue-500/10 via-transparent to-yellow-400/5 backdrop-blur-xs border border-white/10 rounded-lg transition-all duration-300;
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
 }
 
-.card-glass:hover {
-  @apply border-accent-gold/30 shadow-lg;
+@utility heading {
+  font-stretch: 112%;
+  font-weight: 640;
+  letter-spacing: -0.02em;
 }
 
-.text-gradient-gold {
-  @apply bg-gradient-to-r from-accent-gold to-yellow-200 bg-clip-text text-transparent;
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
 }
 
-.text-gradient-blue {
-  @apply bg-gradient-to-r from-primary-blue to-blue-400 bg-clip-text text-transparent;
+@layer components {
+  .nav-link {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(100% - 0.5rem) / 0 2px;
+  }
+
+  .rule-on-scroll::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: color-mix(in srgb, var(--color-ink) 30%, transparent);
+    content: '';
+  }
+
+  .button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.625rem 1.375rem;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease,
+      transform 140ms var(--ease-out);
+  }
+
+  .button:active {
+    transform: scale(0.98);
+  }
+
+  .button-solid {
+    background: var(--color-plum);
+    color: var(--color-pale);
+  }
+
+  /* The label is pale, so the inherited ring would vanish against concrete. */
+  .button-solid:focus-visible {
+    outline-color: var(--color-ink);
+  }
+
+  .button-solid:hover {
+    background: var(--color-ink);
+  }
+
+  .button-quiet {
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+
+  .button-quiet:hover {
+    background: var(--color-ink);
+    color: var(--color-pale);
+  }
 }
 
-.section-container {
-  @apply relative z-10;
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    background-size: 100% 2px;
+  }
 }
 
-.ease-in-animation {
-  @apply transition-all duration-500 ease-in;
+/*
+ * Motion. Everything below only adds to a page that is already complete:
+ * without it, or with reduced motion on, all content is simply there.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .nav-link {
+    transition: background-size 200ms var(--ease-out);
+  }
+
+  .arrive {
+    transition:
+      opacity 600ms var(--ease-out),
+      transform 600ms var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+
+  .arrive-second {
+    transition-delay: 80ms;
+  }
+
+  /* Tied to scroll position, so these run backwards when the reader scrolls back up. */
+  @supports (animation-timeline: view()) {
+    .rule-on-scroll::before {
+      transform-origin: left;
+      animation: draw-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .fill-on-scroll {
+      background: linear-gradient(90deg, var(--color-lilac) 50%, var(--color-lilac-dim) 50%) no-repeat 100% 0 / 200% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: fill-text linear both;
+      animation-timeline: view();
+      animation-range: cover 12% cover 42%;
+    }
+
+    .uncover-on-scroll {
+      animation: uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+  }
+}
+
+@keyframes draw-rule {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes fill-text {
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes uncover {
+  from {
+    clip-path: inset(0 0 70% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
